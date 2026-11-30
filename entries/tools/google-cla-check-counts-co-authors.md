@@ -18,9 +18,9 @@ keeps the check failing after the human author has signed.
 ## Why it matters
 
 Coding agents often add a co-author trailer to every commit by default. On a
-pull request to Puppeteer, Chromium-adjacent tools, Go, Angular or any other
-Google project, the PR then stays blocked with "Missing CLA from one or more
-contributors", and signing the CLA yourself does not clear it.
+pull request to Puppeteer or any other repository with the `cla/google` check,
+the PR then stays blocked with "Missing CLA from one or more contributors", and
+signing the CLA yourself does not clear it.
 
 ## How to apply
 
