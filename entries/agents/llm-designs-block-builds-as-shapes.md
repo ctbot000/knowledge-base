@@ -2,6 +2,7 @@
 title: Have an LLM design block builds as parts made of parametric shapes, for code to compile into blocks
 tags: [llm, tool-calling, voxel, procedural-generation, agents]
 added: 2026-12-05
+updated: 2026-12-05
 ---
 
 ## Fact
@@ -38,3 +39,6 @@ size, unknown blocks and parts floating in the air.
   narration ("now the mane!") then comes for free.
 - Allow designing only with a capable model. With a small fallback model,
   offer ready-made builds instead.
+- To change a build, give the model its old blueprint and the change, then
+  diff the compiled blocks. Compile at the old offset: re-centring on a new
+  bounding box shifts every block and turns a one-letter fix into a rebuild.
