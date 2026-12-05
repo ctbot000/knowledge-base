@@ -31,6 +31,9 @@ size, unknown blocks and parts floating in the air.
   example in the system prompt. Take the blueprint through one tool call.
 - Compile it, then check it. On a problem, send the problem back as that
   call's tool result once, and keep the better of the two tries.
+- Make the checks agree with the guide. If the guide lets stars float but a
+  check sends floating stars back, the model stands each star on a pole.
+  Let small loose pieces be, and send back only big ones.
 - Keep the part names and a line for each part. Building part by part with
   narration ("now the mane!") then comes for free.
 - Allow designing only with a capable model. With a small fallback model,
