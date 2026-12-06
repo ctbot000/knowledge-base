@@ -21,7 +21,9 @@ versions. One repository saw it once in 63 deploys.
 The error text points at old `upload-artifact` versions, and its advice to
 re-run makes things worse: the re-run uploads a second `github-pages` artifact
 to the same run and fails with `Multiple artifacts named "github-pages"`. Only a
-new run recovers.
+new run recovers. The same trap follows any failure of the deploy step in that
+layout, including the transient `Deployment failed, try again later.` that
+Pages returns after the deployment was created.
 
 ## How to apply
 
@@ -30,3 +32,5 @@ Upload in an earlier job and deploy in a later one. Make
 branch condition as the deploy, and let the `needs:` deploy job run only
 `deploy-pages`. The job boundary puts seconds between upload and lookup, and
 "Re-run failed jobs" then re-runs only the deploy, which finds the one artifact.
+In a repository still on the single-job layout, recover with a new run
+(`workflow_dispatch` or a push), never a re-run.
