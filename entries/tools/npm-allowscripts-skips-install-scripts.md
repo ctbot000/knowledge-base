@@ -6,6 +6,7 @@ updated: 2026-12-08
 sources:
   - https://docs.npmjs.com/cli/commands/npm-install-scripts
   - https://github.com/npm/cli/blob/latest/workspaces/arborist/lib/install-scripts.js
+  - https://github.com/npm/cli/pull/10427
 ---
 
 ## Fact
@@ -36,5 +37,6 @@ an older npm hides it locally.
   `npx puppeteer browsers install chrome`); it is a no-op when already present.
 - `(install scripts present)` in place of a command means npm found no script
   in the installed package; look in `node_modules/<pkg>` before approving.
-  fsevents 2.x is the common case: a prebuilt binary, no install script, no
-  `binding.gyp`, so it works blocked. Leave it, or `npm deny-scripts fsevents`.
+  fsevents 2.x is the common case (`node-gyp rebuild` on a first install, from
+  registry metadata): a prebuilt binary, no install script, no `binding.gyp`,
+  so it works blocked. Leave it, or `npm deny-scripts fsevents`.
