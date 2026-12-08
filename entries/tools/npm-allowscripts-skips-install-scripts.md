@@ -1,14 +1,16 @@
 ---
-title: npm 11 skips dependency install scripts that allowScripts has not approved, and still exits 0
+title: npm 11 and later skip dependency install scripts that allowScripts has not approved, and still exit 0
 tags: [npm, node, ci]
 added: 2026-09-23
+updated: 2026-12-08
 sources:
   - https://docs.npmjs.com/cli/commands/npm-install-scripts
+  - https://github.com/npm/cli/blob/latest/workspaces/arborist/lib/install-scripts.js
 ---
 
 ## Fact
 
-Recent npm (seen in 11.19) does not run dependencies' `preinstall`, `install`
+Recent npm (seen in 11.19 and 12.2) does not run dependencies' `preinstall`, `install`
 or `postinstall` scripts unless the package is approved in the `allowScripts`
 field of `package.json`. Unapproved scripts are skipped, the install exits 0,
 and the only sign is a warning at the very end of the output ("package has
@@ -32,3 +34,7 @@ an older npm hides it locally.
   meant for `npx` and global installs.
 - In CI, run the tool's own download step explicitly (for Puppeteer,
   `npx puppeteer browsers install chrome`); it is a no-op when already present.
+- `(install scripts present)` in place of a command means npm found no script
+  in the installed package; look in `node_modules/<pkg>` before approving.
+  fsevents 2.x is the common case: a prebuilt binary, no install script, no
+  `binding.gyp`, so it works blocked. Leave it, or `npm deny-scripts fsevents`.
