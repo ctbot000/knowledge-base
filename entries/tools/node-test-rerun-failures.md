@@ -2,6 +2,7 @@
 title: node --test reruns only the failed tests with --test-rerun-failures, the built-in way to retry flaky tests
 tags: [node, testing, flaky-tests, ci]
 added: 2026-10-27
+updated: 2026-12-12
 sources:
   - https://nodejs.org/api/cli.html#--test-rerun-failures
 ---
@@ -34,5 +35,8 @@ second test framework are unnecessary.
   repeats; only the tests are skipped.
 - The rerun's `ℹ tests` / `ℹ pass` count the whole file, earlier passes
   included, so add up the totals from the last run only, not from both.
-- Record which tests passed only on the rerun and print them, so flakiness
-  stays visible instead of being hidden.
+- Record which tests passed only on the rerun, and keep each one's error
+  from the failed run (its entry in the spec reporter's closing
+  `✖ failing tests:` list): once the rerun passes, nothing else says why
+  it failed. Print both and keep them across runs; a list of names alone
+  let one test flake in 15% of runs for weeks without anyone looking.
