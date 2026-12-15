@@ -2,7 +2,7 @@
 title: node --test reruns only the failed tests with --test-rerun-failures, the built-in way to retry flaky tests
 tags: [node, testing, flaky-tests, ci]
 added: 2026-10-27
-updated: 2026-12-12
+updated: 2026-12-15
 sources:
   - https://nodejs.org/api/cli.html#--test-rerun-failures
 ---
@@ -13,7 +13,9 @@ sources:
 --test-rerun-failures=<state.json>` records each test's result in that file.
 Run the same command again with the same file and only the tests that have
 not yet passed run; the others are reported as passed ("passed on attempt 0").
-Verified on Node 26.
+Verified on Node 26. Not with `--test-force-exit`, though: then the file is
+never written, and every rerun runs everything
+([[node-test-force-exit-loses-rerun-state]]).
 
 ## Why it matters
 

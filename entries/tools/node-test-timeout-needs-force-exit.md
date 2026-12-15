@@ -2,7 +2,7 @@
 title: node --test waits forever for a hung test, and --test-timeout alone does not end the run
 tags: [node, testing, ci]
 added: 2026-09-28
-updated: 2026-09-28
+updated: 2026-12-15
 sources:
   - https://nodejs.org/api/cli.html#--test-timeout
   - https://nodejs.org/api/cli.html#--test-force-exit
@@ -36,3 +36,5 @@ testing hit this constantly.
 - A hang in every test of a file costs the timeout once per test. Keep the
   timeout close to the slowest real test, not generous.
 - When a CI check parses the summary, treat `cancelled > 0` as a failure.
+- Force-exit also loses `--test-rerun-failures`' state file: retry failed
+  tests by name instead ([[node-test-force-exit-loses-rerun-state]]).
