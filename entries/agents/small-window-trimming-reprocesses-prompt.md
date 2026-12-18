@@ -2,6 +2,9 @@
 title: Trimming old tool results in a small context window recurs every few requests, each time costing a local model its whole prompt
 tags: [agent-design, context, local-inference, ollama, llm]
 added: 2026-12-16
+updated: 2026-12-19
+sources:
+  - https://docs.ollama.com/api/usage
 ---
 
 ## Fact
@@ -33,4 +36,7 @@ same way, in cache misses.
   and notice a stubbed call run again, or many requests with no edit, and
   tell the model.
 - Before blaming a local model for slowness, check how often its prompt
-  prefix changed.
+  prefix changed. Ollama's last chunk gives the whole prompt as
+  `prompt_eval_count` and the reused part as `prompt_eval_cached_count`: a
+  cached count that falls to about the system prompt's size marks a full
+  re-read, and a client that reads only the first counts cache as new input.
