@@ -2,6 +2,7 @@
 title: A V8 optimizing compile that never ends freezes the page only later, at its next GC or navigation
 tags: [chrome, v8, javascript, debugging, performance]
 added: 2026-12-19
+updated: 2026-12-20
 sources:
   - https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/flags/flag-definitions.h
   - https://v8.dev/docs/turbofan
@@ -29,6 +30,13 @@ script in it, also freezes once a collection runs.
   which one stops the freeze. Candidate names come from `--trace-opt` output.
 - Run these tests one after another. Parallel runs, and tracing such as
   `--trace-opt` itself, change the timing and can hide the hang.
+- Making the compile synchronous (`--no-concurrent-osr`,
+  `--no-concurrent-recompilation`) can make the hang vanish rather than
+  repeat every time: then it is a race with the main thread. Reproduce with
+  the concurrent default, and report the synchronous result as a clue.
+- Old Chrome for Testing builds bound the versions that have it. Try each
+  with and without the trigger flag: one version may turn on by default a
+  tier that the next leaves off.
 - Chrome tracing with category `disabled-by-default-v8.compile` shows a
   `V8.OptimizeBackground` event with no end, but does not name the function.
 - A long-running loop in a very large function gets compiled mid-loop
