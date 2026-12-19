@@ -14,7 +14,8 @@ window trims every few requests when the window is small and one result can
 fill a large share of it: with a 32K window and results capped at 15% of it,
 the prompt and three file reads cross a 70% trigger. Each trim rewrites the
 early part of the conversation, so a local server (Ollama, llama.cpp) can no
-longer reuse the prompt it has processed and evaluates all of it again.
+longer reuse the prompt it has processed and evaluates all of it again
+([on hybrid models, back to a saved snapshot](../tools/ollama-prompt-cache-resumes-at-snapshots.md)).
 
 ## Why it matters
 
@@ -35,6 +36,10 @@ same way, in cache misses.
 - Put in each stub what it replaced (the file and line range, the search),
   and notice a stubbed call run again, or many requests with no edit, and
   tell the model.
+- Estimate the prompt from what is actually sent. A loop that also
+  counted the model's thinking, which it never sent back to the local
+  model, was 21% over the server's count by its 40th request; replayed,
+  counting only what was sent cut the trims from 8 to 5.
 - Before blaming a local model for slowness, check how often its prompt
   prefix changed. Ollama's last chunk gives the whole prompt as
   `prompt_eval_count` and the reused part as `prompt_eval_cached_count`: a
