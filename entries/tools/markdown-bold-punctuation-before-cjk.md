@@ -2,9 +2,11 @@
 title: Markdown bold that ends in punctuation cannot close right before Korean, Japanese or Chinese text
 tags: [markdown, github, cjk]
 added: 2026-09-29
+updated: 2026-12-21
 sources:
   - https://spec.commonmark.org/0.31.2/#right-flanking-delimiter-run
   - https://github.github.com/gfm/#right-flanking-delimiter-run
+  - https://github.com/tats-u/markdown-cjk-friendly
 ---
 
 ## Fact
@@ -37,3 +39,8 @@ period.
   text.
 - Check a doubtful line with GitHub's own renderer:
   `gh api markdown -f mode=markdown -f text='**"사과"**를'`.
+- When you render text you cannot edit, such as LLM output, change the parser
+  instead: `remark-cjk-friendly` (react-markdown, unified) or
+  `markdown-it-cjk-friendly` relaxes the rule next to CJK characters, so
+  `**사과(apple)**는` renders bold. `~~` needs
+  `remark-cjk-friendly-gfm-strikethrough` as well.
