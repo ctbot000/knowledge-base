@@ -2,7 +2,7 @@
 title: Trimming old tool results in a small context window recurs every few requests, each time costing a local model its whole prompt
 tags: [agent-design, context, local-inference, ollama, llm]
 added: 2026-12-16
-updated: 2026-12-19
+updated: 2026-12-22
 sources:
   - https://docs.ollama.com/api/usage
 ---
@@ -36,10 +36,11 @@ same way, in cache misses.
 - Put in each stub what it replaced (the file and line range, the search),
   and notice a stubbed call run again, or many requests with no edit, and
   tell the model.
-- Estimate the prompt from what is actually sent. A loop that also
-  counted the model's thinking, which it never sent back to the local
-  model, was 21% over the server's count by its 40th request; replayed,
-  counting only what was sent cut the trims from 8 to 5.
+- [Estimate the prompt from the server's last count](estimate-prompts-from-the-last-count.md).
+  A loop that counted thinking it never sent back was 21% over by its 40th
+  request, and part of that no trim can remove, so trims kept coming.
+- Let one answer's results share a fixed part of the window (half, say): a
+  model may ask for eight files at once, and the trim spares the newest.
 - Before blaming a local model for slowness, check how often its prompt
   prefix changed. Ollama's last chunk gives the whole prompt as
   `prompt_eval_count` and the reused part as `prompt_eval_cached_count`: a
