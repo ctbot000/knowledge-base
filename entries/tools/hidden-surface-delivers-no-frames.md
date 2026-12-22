@@ -2,7 +2,7 @@
 title: An automation surface that is hidden delivers no animation frames, so a rAF-driven app cannot be driven through it
 tags: [testing, automation, browser, frontend]
 added: 2026-09-05
-updated: 2026-09-19
+updated: 2026-12-22
 ---
 
 ## Fact
@@ -38,7 +38,8 @@ taken there report a device shape that does not exist.
 
 ## How to apply
 
-- Check `document.hidden` before concluding anything about a running loop.
+- Check `document.hidden` before concluding anything about a running loop. A
+  `false` does not clear it: see [[visible-pane-throttled-to-one-frame-a-second]].
 - Never `await` a frame in an injected script. Settle on a timer, or simply
   take the next action; a timer still fires where a frame does not.
 - Expose a deterministic step for automation — a function that runs N fixed
