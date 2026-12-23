@@ -17,8 +17,11 @@ request returned the full tool call well inside the cap.
 A small model needs no "high" for it. Asked for a file of 200 list items with
 four rules for each, a 9B model whose thinking is only on or off drafted the
 list in its thinking, went over every item again and counted by hand: 16,384
-tokens, where the file itself is under 5,000. With thinking off, it began to
-write the file in the same request.
+tokens, where the file itself is under 5,000. Turning thinking off traded one
+runaway for another: it wrote the file at once, and that tool call ran to the
+same cap. In a replay that could be read along, it picked words round after
+round through the alphabet, and after line 186 only repeated earlier lines,
+past the 240 asked for.
 
 ## Why it matters
 
@@ -33,8 +36,8 @@ Raising the effort "for quality" makes the failure more likely, not less.
 - Treat a reply that stopped at the length limit with empty content and no
   tool calls as a failure. Retry at lower effort, or with thinking off, never
   at the same settings.
-- For a long list or table, ask for the file first and leave the checking to a
-  test or a script, in so many words. Each rule per item invites the model to
+- For a long list or table, ask for a part at a time, the file first, and leave
+  the checking to a test or a script, in so many words. Each rule per item invites the model to
   check every item in its head.
 - Log `usage.completion_tokens_details.reasoning_tokens` next to the
   completion tokens. When the two are equal, the answer was crowded out.
