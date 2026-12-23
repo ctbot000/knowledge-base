@@ -2,8 +2,10 @@
 title: When an edit's old text is not in the file, show the agent the closest text there; "not found" alone sends it back to reading
 tags: [agent-design, tools, llm, local-inference]
 added: 2026-12-23
+updated: 2026-12-23
 sources:
   - https://github.com/robertknight/approx-string-match-js
+  - https://github.com/openai/codex/blob/685270a56a/codex-rs/apply-patch/src/seek_sequence.rs
 ---
 
 ## Fact
@@ -27,13 +29,15 @@ kept the very spaces the message said to leave out.
 
 ## How to apply
 
-- Search with whitespace removed from both texts, then map back. In
-  JavaScript, `approx-string-match` (Myers' algorithm) takes about 5 ms a
-  file; allow 40% of the characters to differ, 20% in very short texts.
-- The match covers all of the wanted text, so drop an end that is mostly
-  mismatch ("...", an invented comment), and widen a wrong first or last
-  word to the whole line.
-- Say what is wrong and where the text is first, and put the text to copy
-  last. Of the wordings tried, that worked best.
-- Do not apply the closest match: it may be the wrong place. If the text
-  occurs more than once, say how often.
+- Search with whitespace removed from both texts, then map back:
+  `approx-string-match` (Myers' algorithm) takes about 5 ms a file. Allow
+  40% of the characters to differ, 20% in very short texts, and drop an end
+  that is mostly mismatch ("...", an invented comment).
+- Say what is wrong and where the text is, then give the text to copy last.
+- Do not apply the closest match: it may be the wrong place.
+- Forgive one slip: wrong whitespace *around* the text. If the trimmed text
+  is there exactly once, as whole words, and the new text has the same outer
+  whitespace, leave what the file lacks out of both. Refuse if it indents
+  the first of several new lines, or is a line break where the file's line
+  goes on. That covers four of the eight misses and at least 30 of the 42
+  failed retries. Codex's patch tool ignores the indentation of every line.
