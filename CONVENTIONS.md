@@ -73,9 +73,9 @@ gets exactly one line in the index beside it, `entries/<topic>/INDEX.md`:
 ```
 
 The link is relative to the index file, so it is just the entry's filename.
-`practices` is indexed by subject instead: its line goes in the
-`entries/practices/INDEX-<subject>.md` whose description in `INDEX.md` fits it,
-or in `entries/practices/INDEX.md` when none does.
+`practices` and `tools` are indexed by subject instead: the line goes in the
+`entries/<topic>/INDEX-<subject>.md` whose description in `INDEX.md` fits it,
+or in `entries/<topic>/INDEX.md` when none does.
 
 The summary is what a future agent uses to decide whether to open the file, so
 write it for that decision and nothing else. The same goes for each topic's line
@@ -93,9 +93,10 @@ a false claim; the false claim will be the part that gets read. Rewrite the entr
 or remove it.
 
 **Keep each index to one line per entry.** When a topic index grows past
-roughly 150 lines, split it by subject, as `practices` is: move each large
-subject into its own `entries/<topic>/INDEX-<subject>.md`, keep the rest in
-`entries/<topic>/INDEX.md`, and give each file its own line in `INDEX.md`.
+roughly 150 lines, split it by subject, as `practices` and `tools` are: move
+each large subject into its own `entries/<topic>/INDEX-<subject>.md`, keep the
+rest in `entries/<topic>/INDEX.md`, and give each file its own line in
+`INDEX.md`.
 
 **Add a topic directory only when a third entry needs it.** Two related entries
 live fine in an existing topic. Taxonomies that grow ahead of their contents rot.

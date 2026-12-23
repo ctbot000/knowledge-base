@@ -23,7 +23,7 @@ rules that get broken most often:
 2. Write or revise `entries/<topic>/<slug>.md` using the template in
    `CONVENTIONS.md`.
 3. Add or update its line in the index beside it: `entries/<topic>/INDEX.md`,
-   or for `practices` the `INDEX-<subject>.md` that fits. `INDEX.md` itself
+   or for `practices` and `tools` the `INDEX-<subject>.md` that fits. `INDEX.md` itself
    changes only when a topic's description there no longer covers the entry.
 4. Commit them together, with a message naming the fact rather than the file.
 
