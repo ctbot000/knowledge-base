@@ -2,6 +2,10 @@
 title: Chrome can start a buffer source one sample before the gain event set for the same time, so noise clicks
 tags: [web-audio, audio, chrome]
 added: 2026-12-23
+updated: 2026-12-23
+sources:
+  - https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/platform/audio/audio_utilities.cc
+  - https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/modules/webaudio/audio_param_handler.cc
 ---
 
 ## Fact
@@ -15,13 +19,18 @@ g.gain.exponentialRampToValueAtTime(level, t + attack);
 src.start(t);
 ```
 
-When `t` lands on a sample frame except for floating-point rounding, Chrome can
-place the source on one frame and the gain event on the next. That one sample
-goes out at gain 1. In an `OfflineAudioContext` it happened for 23 of 400 buffer
-sources with `t` on a frame, and for none with `t` between frames (Chrome 159).
+Chrome turns the two times into frames differently. A start allows for
+floating-point round-off; an `AudioParam` event is a plain
+`ceil(t * sampleRate)`. When `t` is on frame `n` but `t * sampleRate` comes out a
+hair above `n`, the source starts at `n` and the gain changes at `n + 1`, so one
+sample goes out at gain 1.
 
-An oscillator does not show it: its first sample is 0. Noise or any other buffer
-that begins away from zero does.
+`t` alone decides it, not chance: of the frames in the first second at 44.1 kHz,
+2,731 of 44,099 do it in Chrome 159 (13, 26 and 45 are the first) and none in
+Firefox 161. A `t` between two frames is safe.
+
+An oscillator does not show it: its first sample is 0. Noise, a
+`ConstantSourceNode` or any buffer that begins away from zero does.
 
 ## Why it matters
 
