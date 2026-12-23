@@ -29,7 +29,8 @@ repro file is left off unless someone attaches it.
 - Limits: the one-line summary takes 100 characters; steps and description
   take 5000 each. Both render as Markdown, which joins single line breaks.
 - The category "API" adds a component list (such as Blink>WebAudio) to the last
-  step. "JavaScript" has none, so name the component you expect under
+  step, but the pick only goes into the issue's text: the issue itself starts in
+  Blink. "JavaScript" has no list, so name the component you expect under
   "Additional comments".
 - A repro short enough to paste into the console needs no attachment, which
   leaves only the tick and Submit for the person.

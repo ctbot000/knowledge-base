@@ -6,6 +6,7 @@ updated: 2026-12-23
 sources:
   - https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/platform/audio/audio_utilities.cc
   - https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/modules/webaudio/audio_param_handler.cc
+  - https://issues.chromium.org/issues/599952007
 ---
 
 ## Fact
@@ -28,6 +29,9 @@ sample goes out at gain 1.
 `t` alone decides it, not chance: of the frames in the first second at 44.1 kHz,
 2,731 of 44,099 do it in Chrome 159 (13, 26 and 45 are the first) and none in
 Firefox 161. A `t` between two frames is safe.
+
+Reported as Chromium issue 599952007; see there for whether a later Chrome still
+does it.
 
 An oscillator does not show it: its first sample is 0. Noise, a
 `ConstantSourceNode` or any buffer that begins away from zero does.
