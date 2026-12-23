@@ -1,0 +1,33 @@
+---
+title: Claude Code started anywhere under the home folder reads ~/.claude/CLAUDE.md, even with user settings left out
+tags: [claude-code, agent-sdk, claude-md, context, cost]
+added: 2026-12-24
+sources:
+  - https://code.claude.com/docs/en/memory
+---
+
+## Fact
+
+Claude Code loads the instructions of the working folder and of every folder
+above it. The home folder is one of those, and its `.claude/CLAUDE.md` counts
+as that folder's project file. So leaving `"user"` out of the Agent SDK's
+`settingSources` does not keep your personal instructions out of a session
+whose folder is anywhere under your home. The project's auto memory
+(`MEMORY.md`) is loaded as well.
+
+## Why it matters
+
+Runs meant to be neutral (a benchmark, a comparison of models, a product's
+own agent) follow one person's habits, and pay for them in every request:
+14,000 tokens in one case, a quarter of the bill. It looks like the model's
+own style, since nothing in the transcript says where it came from.
+
+## How to apply
+
+- Ask the session itself: `query.getContextUsage()` lists `memoryFiles` with
+  path, type and tokens. There `~/.claude/CLAUDE.md` shows up as type
+  `Project`, not `User`.
+- Keep them out with the setting
+  `"claudeMdExcludes": ["/absolute/home/.claude/CLAUDE.md"]` and the
+  environment variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
+- Or put the working folders outside the home folder.

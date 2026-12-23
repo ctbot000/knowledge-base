@@ -2,6 +2,7 @@
 title: At high reasoning effort a model can spend its whole token cap thinking and answer nothing
 tags: [llm, reasoning, tool-calling, agents]
 added: 2026-12-05
+updated: 2026-12-24
 ---
 
 ## Fact
@@ -12,6 +13,12 @@ such as designing a structure through one big tool call, and a strong model
 (GLM-5.4, measured) can think for all 16,000 tokens it was allowed. It then
 stops at the cap with no content and no tool call. At "low" effort, the same
 request returned the full tool call well inside the cap.
+
+A small model needs no "high" for it. Asked for a file of 200 list items with
+four rules for each, a 9B model whose thinking is only on or off drafted the
+list in its thinking, went over every item again and counted by hand: 16,384
+tokens, where the file itself is under 5,000. With thinking off, it began to
+write the file in the same request.
 
 ## Why it matters
 
@@ -24,6 +31,10 @@ Raising the effort "for quality" makes the failure more likely, not less.
 - Start interactive turns and tool-call work at low effort. Raise it only
   with a cap sized for the extra thinking, and measure first.
 - Treat a reply that stopped at the length limit with empty content and no
-  tool calls as a failure. Retry at lower effort, never at the same settings.
+  tool calls as a failure. Retry at lower effort, or with thinking off, never
+  at the same settings.
+- For a long list or table, ask for the file first and leave the checking to a
+  test or a script, in so many words. Each rule per item invites the model to
+  check every item in its head.
 - Log `usage.completion_tokens_details.reasoning_tokens` next to the
   completion tokens. When the two are equal, the answer was crowded out.

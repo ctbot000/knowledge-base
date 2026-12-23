@@ -1,19 +1,22 @@
 ---
-title: Ollama's OpenAI-compatible API cannot set the context window, so models run at the 4,096-token default
+title: Ollama's OpenAI- and Anthropic-compatible APIs cannot set the context window, so models run at the server's default, 4,096 tokens on a small GPU
 tags: [ollama, local-inference, context, llm]
 added: 2026-12-08
-updated: 2026-12-22
+updated: 2026-12-24
 sources:
   - https://docs.ollama.com/faq
+  - https://docs.ollama.com/context-length
   - https://docs.ollama.com/api/openai-compatibility
 ---
 
 ## Fact
 
-Ollama loads a model with a 4,096-token context window unless told otherwise.
-Only its native API takes the size per request (`options.num_ctx`); the
-OpenAI-compatible endpoint has no way to pass it, and a `num_ctx` sent there
-anyway is ignored. Clients that speak only the OpenAI format get the default.
+Unless told otherwise, Ollama picks a model's context window by the GPU's
+memory: 4,096 tokens under 24 GiB, 32K up to 48 GiB, 256K above. Only its
+native API takes the size per request (`options.num_ctx`). The
+OpenAI-compatible endpoints and the Anthropic one (`/v1/messages`) have no way
+to pass it, and a `num_ctx` sent there anyway is ignored. Clients that speak
+only those formats get the default.
 
 ## Why it matters
 
@@ -21,15 +24,21 @@ An agent's system prompt plus its tool schemas is already a few thousand
 tokens. Past 4,096 the request still succeeds, with no error: Ollama drops
 the oldest messages to fit
 ([that entry](ollama-chat-drops-oldest-messages-on-overflow.md)), and the
-model silently loses its task, or the files it read first. It looks like a weak model ignoring its tools,
-and gets debugged as a prompt problem.
+model silently loses its task, or the files it read first. It looks like a
+weak model ignoring its tools, and gets debugged as a prompt problem.
+
+Only when the system prompt and the newest message do not fit by themselves is
+there an error: `request (13093 tokens) exceeds the available context size
+(4096 tokens)`. That is how Claude Code on a local model ends at its first
+request.
 
 ## How to apply
 
 - Call the native `POST /api/chat` with `"options": {"num_ctx": N}` on every
   request. Read the model's maximum from `POST /api/show`
   (`model_info["<arch>.context_length"]`) and never ask for more.
-- For clients you cannot change, raise the server default:
+- For clients you cannot change (Claude Code with `ANTHROPIC_BASE_URL`, say),
+  raise the server default:
   `OLLAMA_CONTEXT_LENGTH=32768 ollama serve`, or bake
   `PARAMETER num_ctx 32768` into a Modelfile with `ollama create`.
 - Detect overflow with `"truncate": false`, which makes it an HTTP 400:
