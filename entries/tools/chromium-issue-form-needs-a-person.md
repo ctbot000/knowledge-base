@@ -2,6 +2,7 @@
 title: Chromium's new-issue form needs a person to finish it, for its reCAPTCHA and its attach button
 tags: [chrome, chromium, bug-reports, browser-automation, agents]
 added: 2026-12-20
+updated: 2026-12-23
 sources:
   - https://issues.chromium.org/issues/new
 ---
@@ -26,7 +27,11 @@ repro file is left off unless someone attaches it.
   box, Submit. Give the attachment's full path. In the macOS picker,
   Cmd+Shift+G takes a pasted path, even one inside a hidden folder.
 - Limits: the one-line summary takes 100 characters; steps and description
-  take 5000 each. The category chooses the component, so name the component
-  you expect under "Additional comments".
+  take 5000 each. Both render as Markdown, which joins single line breaks.
+- The category "API" adds a component list (such as Blink>WebAudio) to the last
+  step. "JavaScript" has none, so name the component you expect under
+  "Additional comments".
+- A repro short enough to paste into the console needs no attachment, which
+  leaves only the tick and Submit for the person.
 - The first step asks you to confirm you searched existing issues: search
   `issues.chromium.org/issues?q=...` first.
