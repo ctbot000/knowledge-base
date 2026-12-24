@@ -2,9 +2,10 @@
 title: Claude Code started anywhere under the home folder reads ~/.claude/CLAUDE.md, even with user settings left out
 tags: [claude-code, agent-sdk, claude-md, context, cost]
 added: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 sources:
   - https://code.claude.com/docs/en/memory
+  - https://github.com/anthropics/claude-code/issues/120279
 ---
 
 ## Fact
@@ -27,7 +28,11 @@ own style, since nothing in the transcript says where it came from.
 
 - Ask the session itself: `query.getContextUsage()` lists `memoryFiles` with
   path, type and tokens. There `~/.claude/CLAUDE.md` shows up as type
-  `Project`, not `User`.
+  `Project`, not `User`. From a shell, `claude -p "/context"` lists the same
+  files without a model call.
+- Do not test this in a session's own scratchpad: Claude Code loads no
+  instruction files from there (2.1.355), so nothing ever shows up. Other
+  temporary folders are fine.
 - Keep them out with the settings
   `"claudeMdExcludes": ["/absolute/home/.claude/CLAUDE.md"]` and
   `"autoMemoryEnabled": false`. To be thorough, list `CLAUDE.md`,
