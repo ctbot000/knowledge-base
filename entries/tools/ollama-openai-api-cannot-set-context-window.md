@@ -39,8 +39,12 @@ request.
   (`model_info["<arch>.context_length"]`) and never ask for more.
 - For clients you cannot change (Claude Code with `ANTHROPIC_BASE_URL`, say),
   raise the server default:
-  `OLLAMA_CONTEXT_LENGTH=32768 ollama serve`, or bake
-  `PARAMETER num_ctx 32768` into a Modelfile with `ollama create`.
+  `OLLAMA_CONTEXT_LENGTH=32768 ollama serve`, or give them a copy of the model
+  with the window written in:
+  `POST /api/create {"model": "copy", "from": "model", "parameters": {"num_ctx": 65536}}`.
+  That takes a fraction of a second, keeps the original's other settings and
+  shares its weights
+  ([in memory too](ollama-reloads-a-model-when-num-ctx-changes.md)).
 - Detect overflow with `"truncate": false`, which makes it an HTTP 400:
   `prompt_eval_count` does not show it, since whole messages are dropped
   and the count lands well below `num_ctx`.

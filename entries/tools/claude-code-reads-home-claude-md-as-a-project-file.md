@@ -2,6 +2,7 @@
 title: Claude Code started anywhere under the home folder reads ~/.claude/CLAUDE.md, even with user settings left out
 tags: [claude-code, agent-sdk, claude-md, context, cost]
 added: 2026-12-24
+updated: 2026-12-24
 sources:
   - https://code.claude.com/docs/en/memory
 ---
@@ -27,7 +28,12 @@ own style, since nothing in the transcript says where it came from.
 - Ask the session itself: `query.getContextUsage()` lists `memoryFiles` with
   path, type and tokens. There `~/.claude/CLAUDE.md` shows up as type
   `Project`, not `User`.
-- Keep them out with the setting
-  `"claudeMdExcludes": ["/absolute/home/.claude/CLAUDE.md"]` and the
-  environment variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
+- Keep them out with the settings
+  `"claudeMdExcludes": ["/absolute/home/.claude/CLAUDE.md"]` and
+  `"autoMemoryEnabled": false`. To be thorough, list `CLAUDE.md`,
+  `CLAUDE.local.md`, `AGENTS.md` and `.claude/rules/**` for the home folder
+  and every folder above the project.
+- The entries are globs, and nothing escapes a character in them (2.1.337): a
+  backslash before the brackets of `Work (old)` makes the entry match nothing,
+  without an error. Put `?` in place of each such character.
 - Or put the working folders outside the home folder.
