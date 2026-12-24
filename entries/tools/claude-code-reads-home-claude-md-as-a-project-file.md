@@ -40,6 +40,7 @@ own style, since nothing in the transcript says where it came from.
   and every folder above the project.
 - An exact path works as it is. In an entry with a wildcard, a folder name
   such as `Work (old)` is read as part of the pattern, and a backslash does
-  not escape it (2.1.337, 2.1.355): the entry matches nothing, without an
-  error. Put `?` in place of each such character.
+  not escape it (2.1.337 to 2.1.358): the entry matches nothing, without an
+  error. Put each such character in square brackets, `Work [(]old[)]`, or `?`
+  in its place.
 - Or put the working folders outside the home folder.
