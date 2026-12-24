@@ -2,9 +2,9 @@
 title: Claude Code on a local model can lose your task, or its own second system message, without any error
 tags: [claude-code, ollama, local-inference, context, chat-template]
 added: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 sources:
-  - https://github.com/ollama/ollama/blob/v0.40.22/server/prompt.go
+  - https://github.com/ollama/ollama/blob/v0.40.25/server/prompt.go
   - https://github.com/ollama/ollama/pull/18697
 ---
 
@@ -14,10 +14,11 @@ Claude Code (2.1.337) sends its first request as `system`, one user message
 (your `CLAUDE.md` files, then the task) and a second `system` message after it
 (working folder, date, skills). Two things can go wrong on a local model:
 
-- **The window is too small.** Of a prompt that is too long, Ollama keeps the
-  system messages and the last message, and here the last one is a system
-  message. So the user's is dropped, with the task. If the rest fits, the
-  answer is HTTP 200; if not, the error counts only the rest.
+- **The window is too small.** Of a prompt that is too long, Ollama (0.40.22
+  to 0.40.25) keeps the system messages and the last message, and here the
+  last one is a system message. So the user's is dropped, with the task. If
+  the rest fits, the answer is HTTP 200; if not, the error counts only the
+  rest.
 - **The chat template skips it.** Some templates write out only the system
   messages at the start of a conversation (ornith-1.5's does). The model
   never reads the second one, and nothing says so.
