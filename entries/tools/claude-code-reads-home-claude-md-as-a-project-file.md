@@ -33,7 +33,8 @@ own style, since nothing in the transcript says where it came from.
   `"autoMemoryEnabled": false`. To be thorough, list `CLAUDE.md`,
   `CLAUDE.local.md`, `AGENTS.md` and `.claude/rules/**` for the home folder
   and every folder above the project.
-- The entries are globs, and nothing escapes a character in them (2.1.337): a
-  backslash before the brackets of `Work (old)` makes the entry match nothing,
-  without an error. Put `?` in place of each such character.
+- An exact path works as it is. In an entry with a wildcard, a folder name
+  such as `Work (old)` is read as part of the pattern, and a backslash does
+  not escape it (2.1.337, 2.1.355): the entry matches nothing, without an
+  error. Put `?` in place of each such character.
 - Or put the working folders outside the home folder.
