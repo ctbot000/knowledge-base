@@ -2,7 +2,7 @@
 title: On models with linear-attention or sliding-window layers, Ollama resumes a cached prompt only at a saved checkpoint, not at the first changed token
 tags: [ollama, local-inference, context, kv-cache]
 added: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-25
 sources:
   - https://github.com/ggml-org/llama.cpp/blob/b13085/tools/server/server-context.cpp
   - https://github.com/ggml-org/llama.cpp/blob/b13085/common/common.h
@@ -34,6 +34,12 @@ tokens, and every trim of old results fell back to a checkpoint far
 behind it: near the end of the first prompt, and later exactly 512 tokens
 before the end of an earlier request.
 
+Two builds of one model can differ. With Ollama 0.40.25 on a 16 GB Mac,
+16 requests shared a 4,100-token system prompt and differed after it: the
+GGUF build of Gemma 4 12B reused all but the last 60 tokens or so (5 s an
+answer), the MLX build none (15 to 19 s), logging `cache miss total=4184
+matched=4134 cached=0`.
+
 ## How to apply
 
 - Keep what was sent unchanged and append to it.
@@ -42,3 +48,5 @@ before the end of an earlier request.
 - Read `prompt_eval_cached_count` after a change: a count 4 or 512 tokens
   short of an earlier prompt's length is a checkpoint, not a broken cache.
 - Check the model's layers before assuming prefix reuse (`ollama show -v`).
+- Before picking an `-mlx` tag over a GGUF one, send two such requests to
+  each and compare the second one's time and `prompt_eval_cached_count`.

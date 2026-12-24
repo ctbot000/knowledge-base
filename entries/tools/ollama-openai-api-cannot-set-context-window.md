@@ -2,7 +2,7 @@
 title: Ollama's OpenAI- and Anthropic-compatible APIs cannot set the context window, so models run at the server's default, 4,096 tokens on a small GPU
 tags: [ollama, local-inference, context, llm]
 added: 2026-12-08
-updated: 2026-12-24
+updated: 2026-12-25
 sources:
   - https://docs.ollama.com/faq
   - https://docs.ollama.com/context-length
@@ -31,6 +31,11 @@ Only when the system prompt and the newest message do not fit by themselves is
 there an error: `request (13093 tokens) exceeds the available context size
 (4096 tokens)`. That is how Claude Code on a local model ends at its first
 request.
+
+A prompt that just fits is worse to spot: it leaves no room for the answer,
+which ends after a few tokens with HTTP 200 and `done_reason: "length"`.
+With structured output that is a JSON parse error, and looks like a model
+too weak to write JSON. So check `done_reason` before parsing.
 
 ## How to apply
 
