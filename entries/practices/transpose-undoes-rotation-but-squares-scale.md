@@ -19,8 +19,8 @@ raymarched volumes) bring the eye into the model's space, usually with the
 cheap transpose. At scale 1 everything is right, so the mistake waits for the
 first time the model is shown small, in an icon, a hand or a shop window: the
 eye lands almost at the model's middle, every pixel's ray leaves at a wrong
-angle, and the light coming out, with normals `1/s` too long, blows out. It
-reads as an exposure problem, not a matrix one.
+angle, and the light coming out, with normals `1/s` times too long, blows
+out. It reads as an exposure problem, not a matrix one.
 
 ## How to apply
 
