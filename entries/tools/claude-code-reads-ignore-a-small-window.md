@@ -22,14 +22,16 @@ thrashing".
 It looks as if the window were too small for Claude Code, and it is only too
 small for its reads. On a slow local model the three summaries are what
 costs: 16 minutes of a 32-minute turn, for no edit. The estimate makes it
-worse: code with Korean in it took a local model's tokenizer nearly twice the
-tokens that Claude Code counted.
+worse: code with Korean in it took a local model's tokenizer twice the tokens
+that Claude Code counted, 30,797 against 15,487.
 
 ## How to apply
 
 - For a model with a small window, set `CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS`
   to about a tenth of the window. Read then returns a first page, with a note
   of the lines it shows and the `offset` for the next (tested in 2.1.358).
+  Go lower for text that the model's tokenizer splits finer: at 6,500, a page
+  of code with Korean in it was 9,755 tokens by the model's own count.
 - That note is a system message after the result. A chat template that skips
   later system messages, as ornith-1.5's does, leaves it out, and nothing says
   that the file goes on
