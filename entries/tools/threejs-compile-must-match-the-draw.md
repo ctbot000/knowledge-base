@@ -2,6 +2,7 @@
 title: three.js's renderer.compile() saves nothing unless fog, environment, render target and lights are set as the real draw will have them
 tags: [three.js, webgl, shaders, performance]
 added: 2026-12-25
+updated: 2026-12-25
 sources:
   - https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
 ---
@@ -30,5 +31,8 @@ lets the driver work in parallel. About 110 programs took 4.4 s one by one and
   material, whose `side`, `map` and `alphaTest` come from the object's material.
 - Check with `renderer.info.programs.length` before and after the first real
   frame. Any growth is a mismatch; compare the new `cacheKey` with its twin.
+- Whatever may appear a moment late need not stall at all: keep it hidden, ask
+  each frame whether its programs report ready (`compileAsync()` does the asking
+  for you), and show it then. Drawn any earlier, it waits for its link.
 - The first draw with each program still costs some milliseconds in the driver,
   so spread first appearances out where they show.
