@@ -2,6 +2,7 @@
 title: An agent out of steps should get more in the same conversation, not a fresh try from a hand-off note
 tags: [agents, llm, context, agent-design]
 added: 2026-12-04
+updated: 2026-12-25
 ---
 
 ## Fact
@@ -28,7 +29,8 @@ re-reading, and a big change never gets the steps it needs.
   prompt prefix stays stable between steps.
 - At each extension, have the model write where it stands (done, left, check
   first) and put that in the conversation as a message. It works like the
-  summary after compaction, near the end where the model attends best.
+  summary after compaction, near the end where the model attends best. Ask
+  for it without offering tools: with them, a 9B model called one instead.
 - Restart any step-count nudges ("change something by now") from the
   extension, not from step 0.
 - Keep the hand-off note for a genuinely later try, after a human has looked
