@@ -30,6 +30,10 @@ tokens that Claude Code counted.
 - For a model with a small window, set `CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS`
   to about a tenth of the window. Read then returns a first page, with a note
   of the lines it shows and the `offset` for the next (tested in 2.1.358).
+- That note is a system message after the result. A chat template that skips
+  later system messages, as ornith-1.5's does, leaves it out, and nothing says
+  that the file goes on
+  ([the same trap](claude-code-on-a-local-model-loses-the-task-silently.md)).
 - Judge the room by what is left between two compactions: the point where
   one starts, less the instructions and the summary.
 - "Autocompact is thrashing" on a local model points at one large result, not
