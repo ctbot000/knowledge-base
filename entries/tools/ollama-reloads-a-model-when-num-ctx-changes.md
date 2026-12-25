@@ -2,6 +2,7 @@
 title: Ollama keeps one loaded copy of a model's weights and reloads it whenever a request wants another context window
 tags: [ollama, local-inference, context, prompt-cache, performance]
 added: 2026-12-24
+updated: 2026-12-25
 sources:
   - https://github.com/ollama/ollama/blob/v0.40.22/server/sched.go
 ---
@@ -29,4 +30,7 @@ cache after the other had read 10,000 tokens in between.
   needs. In a program, settle it when a request is about to go out, not when
   a client joins: one that started earlier keeps asking for its old size.
 - To see it, watch `context_length` in `GET /api/ps` while they take turns.
+- Sharing saves memory, not time. A loaded model answers one request at a
+  time unless `OLLAMA_NUM_PARALLEL` says otherwise, so a chat waits for a
+  coding agent's whole answer: 52 seconds behind 900 tokens of a 9B model.
 - The disk space of a model is freed only when all its names are removed.
