@@ -2,6 +2,7 @@
 title: Claude Code has five separate limits on a silent model server, and any one left on aborts a slow local model
 tags: [claude-code, agent-sdk, local-inference, timeout, streaming]
 added: 2026-12-24
+updated: 2026-12-25
 sources:
   - https://code.claude.com/docs/en/env-vars
   - https://code.claude.com/docs/en/network-config
@@ -13,7 +14,8 @@ Behind `ANTHROPIC_BASE_URL`, four limits run side by side on one request, and
 a fifth on subagents. Turning off the one an error message points to only
 uncovers the next. Tested in 2.1.337 against a server that stays silent, with
 one left on at a time: each of the four ended the request, five minutes after
-the last byte (the first after ten).
+the last byte (the first after ten). With all five off, 2.1.358 sat through
+eleven minutes of silence before an answer, within one and in a subagent.
 
 | Variable | Value that turns it off |
 |---|---|
