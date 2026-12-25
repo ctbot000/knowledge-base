@@ -2,7 +2,7 @@
 title: Puppeteer aims a click where an element is when it looks, so one still animating in gets missed
 tags: [testing, automation, puppeteer, css]
 added: 2026-10-02
-updated: 2026-10-25
+updated: 2026-12-25
 sources:
   - https://github.com/puppeteer/puppeteer/blob/main/packages/puppeteer-core/src/api/ElementHandle.ts
   - https://drafts.csswg.org/web-animations-1/#dom-animatable-getanimations
@@ -45,5 +45,9 @@ animation shows the same first-keyframe box in consecutive frames.
   first fixes the test, but users tap into the same jump: anchor such a dialog
   at the top (`align-self: start`) so it grows downward. To reproduce, hold the
   reply back, read the target's box, release it, and click the old point.
+- A smooth scroll moves the target too, and `getAnimations()` does not list it.
+  Have the page under test jump instead: from `evaluateOnNewDocument`, wrap
+  `Element.prototype.scrollIntoView` (and `scrollTo`, where used) to turn
+  `behavior: 'smooth'` into `'instant'`.
 - Suspect this when a click-driven step times out only on CI and the page shows
   that a different choice was made: another option picked, another switch flipped.
