@@ -38,7 +38,8 @@ time. Undoing the trim was not enough, and notes only made it read less.
 - Read what a call was for, not only its name: there, the file it began to
   write was [its notes](asked-for-notes-a-model-writes-a-file.md).
 - Four tries a way tell "always" from "never", not 40% from 60%. And the best
-  of several wordings looks better than it is, so measure it with new tries.
+  of several wordings looks better than it is: that one got 1 of 4 when it was
+  tried again.
 - End a try where its answer is clear: a stop sequence where a file's text
   begins saves minutes on a local model.
 - The next step is not the outcome. What passes here still needs a run; what
