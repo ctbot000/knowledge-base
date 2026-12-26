@@ -2,6 +2,7 @@
 title: Try a change to an agent loop on one recorded request first, and look only at the model's next step
 tags: [agent-design, llm, testing, context]
 added: 2026-12-25
+updated: 2026-12-27
 ---
 
 ## Fact
@@ -30,9 +31,14 @@ time. Undoing the trim was not enough, and notes only made it read less.
 - Say what the control leaves in place. Undoing the last trim left 44 results
   of earlier ones as stubs, and the model asked for some of those files next.
 - Look at what the model does on the way, too. Asked only for notes, before
-  the trim, it went straight on to write a file in two tries of four: the one
-  lead of the test, from a request that was only meant to prepare another.
-- Four tries a way tell "always" from "never", not 40% from 60%.
+  the trim, it went straight on to write a file in two tries of four. That lead
+  held: asked for both in one answer, it began in half of the tries.
+- Try it at more than one moment. One wording got a start in 3 tries of 4 at
+  this request, and in 0 of 4 at the turn's first trim.
+- Read what a call was for, not only its name: there, the file it began to
+  write was [its notes](asked-for-notes-a-model-writes-a-file.md).
+- Four tries a way tell "always" from "never", not 40% from 60%. And the best
+  of several wordings looks better than it is, so measure it with new tries.
 - End a try where its answer is clear: a stop sequence where a file's text
   begins saves minutes on a local model.
 - The next step is not the outcome. What passes here still needs a run; what

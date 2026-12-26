@@ -2,6 +2,7 @@
 title: An agent loop's trim that spares the newest exchanges whole can stop far above its target, so the next trim comes at once
 tags: [agent-design, context, llm, local-inference]
 added: 2026-12-25
+updated: 2026-12-27
 ---
 
 ## Fact
@@ -32,6 +33,8 @@ prompt anew each time
   number of exchanges.
 - Size a tool result to the room between two trims, not to the window. The
   same turn replayed: results half as long made 7 trims of 15, sparing one
-  exchange instead of two made 11, both together 7.
+  exchange instead of two made 11, both together 7. Sparing one, and trimming
+  one request later so that the model can first say what it learned, made 8,
+  with 17,400 tokens left instead of 28,400.
 - Such a replay (recorded results, other rules) is cheap and shows the number
   of trims. It cannot show what the model would have done differently.

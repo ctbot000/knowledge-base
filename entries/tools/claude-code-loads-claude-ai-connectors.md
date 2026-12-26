@@ -2,6 +2,7 @@
 title: Claude Code and the Agent SDK load the login's claude.ai connectors into every session, one of them added by Anthropic
 tags: [claude-code, agent-sdk, mcp, context, isolation]
 added: 2026-12-25
+updated: 2026-12-27
 sources:
   - https://code.claude.com/docs/en/mcp
   - https://code.claude.com/docs/en/env-vars
@@ -30,5 +31,11 @@ session's own configuration shows where they came from.
   2.1.358.
 - Check it without a model call, in the session's folder and environment:
   `claude mcp list` names connectors as `claude.ai <name>`.
-- An SDK session's `init` message lists its `mcp_servers`: assert on it in a
-  test of anything that must run without them.
+- Do not rely on an SDK session's `init` message to show them: they connect
+  in the background, so its `mcp_servers` can be empty and the tools come
+  later. Ask `query.mcpServerStatus()` after the first answer.
+- The login also brings built-in tools that act beyond the session. In 2.1.358
+  these are `RemoteTrigger`, `PushNotification`, `SavePlugin`, `SendToProject`,
+  `SendToProjectContext` and `ListAgents`. List them in `disallowedTools`, and
+  turn off the skills that explain them
+  (`"skillOverrides": {"schedule": "off", "send-to-project": "off"}`).

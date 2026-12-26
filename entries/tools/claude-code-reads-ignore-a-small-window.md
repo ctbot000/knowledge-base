@@ -2,6 +2,7 @@
 title: Claude Code's Read returns up to 25,000 tokens whatever the window, so on a small one a single file sets off compaction after compaction
 tags: [claude-code, context, compaction, local-inference, ollama]
 added: 2026-12-25
+updated: 2026-12-27
 sources:
   - https://code.claude.com/docs/en/env-vars
   - https://code.claude.com/docs/en/tools-reference
@@ -36,6 +37,12 @@ that Claude Code counted, 30,797 against 15,487.
   later system messages, as ornith-1.5's does, leaves it out, and nothing says
   that the file goes on
   ([the same trap](claude-code-on-a-local-model-loses-the-task-silently.md)).
+  In the Agent SDK, a `PostToolUse` hook on `Read` can write it into the
+  result itself: return `updatedToolOutput` with a line at the end of
+  `file.content` when `file.truncatedByTokenCap` is set.
+- Name the limit in that line, not only the offset. A Read with just an
+  offset asks for the rest of the file, and is an error when that is over the
+  limit too.
 - Judge the room by what is left between two compactions: the point where
   one starts, less the instructions and the summary.
 - "Autocompact is thrashing" on a local model points at one large result, not
