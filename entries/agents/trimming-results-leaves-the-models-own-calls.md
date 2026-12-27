@@ -2,6 +2,7 @@
 title: Trimming tool results frees nothing once an agent has written files, since its own calls fill the window
 tags: [agent-design, context, llm, local-inference]
 added: 2026-12-27
+updated: 2026-12-27
 sources:
   - https://platform.claude.com/docs/en/build-with-claude/context-editing
 ---
@@ -24,8 +25,16 @@ task is past reading.
 ## How to apply
 
 - Log what the prompt is made of (calls, results, prose), not only its size.
-- Let a trim shorten old calls, too: the text of a file that was written is on
-  the disk, and a stub can say so. Claude's API has a switch for this in its
-  context editing, `clear_tool_inputs`, off by default.
-- Leave the newest calls whole, and never cut a call that has no result yet.
+- When stubs for old results are not enough, stub the text of old file writes
+  too, oldest first: `[407 lines were left out here. Read the file to see what
+  it holds now.]` The same turn, replayed that way, needed 2 trims instead of 8.
+  Claude's API has a switch for it in its context editing, `clear_tool_inputs`,
+  off by default.
+- Leave whole: the newest file written, any call that has no result yet, and
+  scripts, since what a script did cannot be looked up.
+- An adapter that sends back a stored copy of the raw answer has to drop that
+  copy, or the prompt stays as long as it was.
+- Models look the file up. In 17 tries, a 9B and a 35B model were to go on
+  after such stubs, to rewrite a stubbed file, or to build on it: none wrote
+  from memory, and none copied a stub. Have the write tools refuse one anyway.
 - See also [what a trim spares](cap-what-a-trim-spares.md).
