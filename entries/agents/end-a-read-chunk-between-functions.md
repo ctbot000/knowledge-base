@@ -2,6 +2,7 @@
 title: A file read that stops inside a function makes a small model invent the other half
 tags: [agent-design, tools, context, llm, local-inference]
 added: 2026-12-27
+updated: 2026-12-27
 ---
 
 ## Fact
@@ -26,9 +27,16 @@ gap is gone. Notes the model wrote before the trim do not help: they keep facts
 
 ## How to apply
 
-- End a chunk early, at the last blank line whose next line is indented least,
-  within the last tenth or so of the lines that fit. That needs no parser, and
-  the next offset then begins with a whole function.
+- End a chunk early, before the least indented line among the last fifth of the
+  lines that fit, after a blank line where several are indented as little. Skip
+  lines that only close something (`}`, `)`, `</div>`). That needs no parser,
+  and the next offset then begins with a whole function.
+- Measured on 1,704 files of JavaScript, TypeScript and Python, with reads of
+  some 18,000 characters: 60 reads in 100 ended inside a function that would
+  have fit whole; with this rule 7 do, for 2% more reads. Looking back over a
+  tenth only leaves 16, and going by blank lines alone 30, since people leave
+  them inside functions too.
+- Return exactly the lines a call asks for with its own limit.
 - Before a model writes after a pattern, have the pattern in the prompt, whole.
 - Do not expect a whole pattern to fit by itself. In the third case all eight
   failed the same way, where the copy called a helper that the model itself had
