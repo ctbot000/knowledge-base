@@ -2,6 +2,7 @@
 title: Ask an agent to check its work in the result of the change; asked near the end of its turn, it does the rest of its list instead
 tags: [agent-design, llm, testing, tools]
 added: 2026-12-28
+updated: 2026-12-29
 ---
 
 ## Fact
@@ -28,6 +29,11 @@ model named the cause of a fault with its very last request.
   the page loads puts the page back on it; so may a shell command.
 - Ask once per change, in its result. Ask again when the model calls the work
   done, and take no for an answer, since some pages need a server.
+- Name the file and the fault. "Check your work" with a few steps left got a page
+  that had failed twice reported as loading. "When you last opened game.html, it
+  had 1 error. Before anything else that is left, fix it, and open it again" got a
+  30B model to do so 2 times of 2, and 4 of 4 when it had called the work done (a
+  failed page, tests that nobody had run).
 - Say so when a check only looked: "This opened the page and did not use it."
   Without that, a model read the start screen and called the game working. With
   it, it typed an answer, and saw that nothing happened.

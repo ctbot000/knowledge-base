@@ -2,6 +2,7 @@
 title: Changing the reasoning effort in mid-conversation can cost a local model its whole prompt cache
 tags: [local-inference, prompt-cache, reasoning, agent-design]
 added: 2026-12-27
+updated: 2026-12-29
 sources:
   - https://huggingface.co/Qwen/Qwen4-35B-A3B
 ---
@@ -13,6 +14,10 @@ before the system message; Qwen4's does. Another level is then another first
 line, and nothing after it can come from the prefix cache. Measured on
 Qwen4-35B-A3B with a conversation of 15,500 tokens: 2.7 s for one more message
 at the same level, 51.7 s at another one, as long as reading it afresh.
+
+Other templates write it after the instructions and the tools (Muse Glimmer 1.5's
+does). Those stay cached at another level, but the conversation behind them does
+not, and in a long one that is nearly everything.
 
 ## Why it matters
 
