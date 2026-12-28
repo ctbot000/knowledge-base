@@ -2,6 +2,7 @@
 title: A command-prefix allow rule must not approve a compound shell command
 tags: [agent-design, permissions, security, shell]
 added: 2026-12-08
+updated: 2026-12-28
 sources:
   - https://code.claude.com/docs/en/permissions#compound-commands
 ---
@@ -29,4 +30,5 @@ start its command with the approved prefix.
   treating anything you cannot parse as unmatched.
 - Match prefixes at a word boundary (`npm test` must not approve `npm testx`).
 - Apply the same check to built-in read-only allowlists: `cat a > b` writes.
+  They need more: [options write, too](read-only-commands-are-not-told-by-their-name.md).
 - Unit-test the gate with chained, piped and redirected variants.
