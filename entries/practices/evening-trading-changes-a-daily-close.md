@@ -11,6 +11,7 @@ sources:
 Korea's exchange began trading from 16:00 to 20:00 on 14 September 2026. From that day the
 daily bars of one large Korean finance feed end at the 20:00 price instead of the official
 close of 15:30, with no field that says so. Bars of earlier days still end at the close.
+The latest price turns into the evening's too, and the market is still given as open.
 
 ## Why it matters
 
@@ -28,3 +29,6 @@ and a model trained on the older bars is tested on something else.
 - Intraday history is often only days long, so store the corrected close when the day ends.
 - Fetch today's bar only once the closing auction has settled, and keep evening prices out of
   anything that is said to trade in regular hours.
+- Go by the calendar, not by the feed's status, for whether the market is open.
+- Do not take a quote's time for the time of a trade. A stock that nobody has traded that day
+  can come with the last close and the current time, so check the day's volume as well.
