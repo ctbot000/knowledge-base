@@ -9,7 +9,7 @@ added: 2026-12-29
 `@app.middleware("http")` and `BaseHTTPMiddleware` raise `RuntimeError: No response returned.` when
 the application inside ends without having sent anything. That happens when a client leaves
 while a file is about to be sent through `GZipMiddleware`: the file response notices and stops,
-and gzip was still holding back the start of the response (Starlette 1.11.2, under uvicorn).
+and gzip was still holding back the start of the response (Starlette 1.8.0 to 1.11.2, under uvicorn).
 
 ## Why it matters
 
