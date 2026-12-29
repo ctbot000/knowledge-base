@@ -2,6 +2,7 @@
 title: With speculative decoding a model writes code much faster than reasoning, so one tokens-per-second figure does not describe it
 tags: [local-inference, llama-cpp, performance, benchmarking, reasoning]
 added: 2026-12-29
+updated: 2026-12-29
 sources:
   - https://github.com/ggml-org/llama.cpp/blob/b13368/tools/server/README.md
 ---
@@ -28,4 +29,9 @@ down in the middle of a turn may only have got to a part that is hard to guess.
   `draft_n_accepted`. Passes are about `predicted_n - draft_n_accepted`; compare
   passes a second to see whether the machine got slower, and tokens a pass to see
   whether the text got harder.
+- Without those counts, look at the speed of reading the prompt, which does not depend
+  on the text. When reading and writing both fell to a quarter, it was the computer.
+- To warn of a slow machine, compare an answer with the median of the last eight. Under
+  two fifths of it, twice in a row, gave no false alarm in 59 answers; under half,
+  once, gave one.
 - Less reasoning saves time twice: fewer tokens, and the slow ones go first.

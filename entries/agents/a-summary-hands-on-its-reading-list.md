@@ -2,6 +2,7 @@
 title: A summary that replaces the conversation hands its reading list on, so a small model can read for hours and never write
 tags: [agent-design, context, compaction, local-inference, claude-code]
 added: 2026-12-28
+updated: 2026-12-29
 ---
 
 ## Fact
@@ -14,6 +15,12 @@ writing could begin. Five in a row had the same sentence, word for word, and
 none of the four files it named was opened: 27 of the last 29 reads went to
 two files that had been read before.
 
+A 30B model fared little better: its first file came after five summaries and 147
+minutes, where another loop had it done in 29. Each summary took the last one along,
+and they grew from 15,500 to 71,900 characters, until a single request filled the
+window. One stated a guess as a fact ("all ids match the planned page"), and the page
+written after it did not work.
+
 ## Why it matters
 
 It looks like slow progress. Each step makes sense, and each summary says that
@@ -24,6 +31,8 @@ circle.
 
 - To notice it, compare what two summaries in a row say to do next, and count
   the requests since the last change to a file.
+- Stop, or ask the user, when the window has been full three times in a row with no
+  file changed in between. No error will ever say so.
 - In a loop of your own, ask for the next step while the files are still in
   the prompt: "say what you have learned, and take the first step", in one
   answer, and drop the old results after it. The same model, on the same task
