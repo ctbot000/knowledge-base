@@ -2,6 +2,7 @@
 title: A refused connection proves that the computer is on; a timeout can mean a computer that is off or a server that is stuck, and a bare TCP connect tells which
 tags: [networking, node, error-messages, local-inference]
 added: 2026-12-30
+updated: 2026-12-30
 sources:
   - https://www.rfc-editor.org/rfc/rfc9293#section-3.10.7.1
   - https://support.apple.com/guide/mac-help/mh17133/mac
@@ -31,6 +32,8 @@ a busy server a computer that is off.
   127.0.0.1 or another port.
 - Timeout: `net.connect({ host, port, timeout: 1500 })`. If it connects, the server is
   stuck or busy. If not, the computer is off, asleep or in another network.
+- Trust the code of your own connect, not another program's message. Claude Code 2.1.358
+  reports a connection that timed out as `ECONNREFUSED`, and only its debug log says so.
 - Do not say just "off". A Mac in stealth mode stays silent instead of refusing.
 - Ask again by itself while the message is on the screen, and when the window gets the
   focus. A 503 from llama.cpp's server means that its model is still loading.
