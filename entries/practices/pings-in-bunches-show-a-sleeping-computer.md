@@ -2,6 +2,7 @@
 title: A computer asleep on Wi-Fi still answers pings, in bunches about 300 ms apart, while its servers do not answer
 tags: [networking, wifi, macos, debugging, local-inference]
 added: 2026-12-29
+updated: 2026-12-30
 sources:
   - https://en.wikipedia.org/wiki/Traffic_indication_map
   - https://support.apple.com/guide/mac-help/set-sleep-and-wake-settings-mchle41a6ccd/mac
@@ -33,4 +34,7 @@ connections for some minutes, and then all is well again.
 - On a Mac, start the server as `caffeinate -i <command>`, or turn on "Prevent
   automatic sleeping on power adapter when the display is off". `pmset -g log` on that
   Mac lists when it slept and woke.
-- Let clients of such a server retry for some minutes before they give up.
+- Let clients of such a server retry for ten minutes or more before they give up. Four
+  naps timed so far lasted three to eight minutes.
+- Afterwards, [the server's counters](a-servers-counters-tell-sleep-from-a-restart.md)
+  tell whether it slept, and for how long.
