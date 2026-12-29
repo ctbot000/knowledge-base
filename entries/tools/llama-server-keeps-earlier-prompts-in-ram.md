@@ -4,6 +4,7 @@ tags: [ollama, llama-cpp, local-inference, kv-cache, memory]
 added: 2026-12-27
 sources:
   - https://github.com/ggml-org/llama.cpp/blob/b13085/tools/server/README.md
+  - https://github.com/ggml-org/llama.cpp/blob/b13368/tools/server/README.md
   - https://github.com/ggml-org/llama.cpp/pull/16391
 ---
 
@@ -17,7 +18,9 @@ The limit is `--cache-ram`, 8,192 MiB by default. Ollama 0.40.25 starts its
 
 Measured with a 9B model and a 64K window on a 16 GB Mac: a prompt of 52,000
 tokens, left for another one, was back in 4.2 s, where reading it took two to
-three and a half minutes. Five saved prompts held 5.4 GB.
+three and a half minutes. Five saved prompts held 5.4 GB. With a 28B model on
+another machine, one of 113,000 tokens had taken 17.5 minutes to read. After two
+other conversations it was back in about 5 s.
 
 ## Why it matters
 
