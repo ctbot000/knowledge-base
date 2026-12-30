@@ -2,6 +2,7 @@
 title: One long tool result can take an agent's prompt over a price step, and then every token of the request costs more
 tags: [agent-design, cost, context, tools, claude]
 added: 2026-12-30
+updated: 2026-12-31
 sources:
   - https://platform.claude.com/docs/en/about-claude/pricing
 ---
@@ -29,6 +30,9 @@ in time instead: the same page was 28,230 tokens for a 30B model, which read for
   of 4,000 would have cut only the two that did the harm.
 - When a script returns a value, that is the answer. Send little of the page
   along with it.
-- Say in the result that it was cut, and how to get at the rest.
+- Say in the result that it was cut, and how to get at the rest. Then the model
+  finds it: asked which 2 of 3,000 tests on a page fail, Haiku did 3 times out
+  of 3 with a cap of 4,000 characters, for a third of what it cost with 40,000.
+  The two were in the part that was cut either way.
 - In a cost report, price each request on its own, and show the dearest one. A
   turn's sum hides that a single request was almost half of it.
