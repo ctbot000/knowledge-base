@@ -2,6 +2,7 @@
 title: A placeholder API key is not the same as no key; a server that takes anonymous requests can answer it with 401
 tags: [http, authentication, openai-api, api]
 added: 2026-12-25
+updated: 2026-12-31
 sources:
   - https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api
 ---
@@ -24,6 +25,9 @@ was never needed.
 
 - With no key set, leave the header out. In the OpenAI SDK for Node, keep the
   filler and pass `defaultHeaders: { Authorization: null }`.
+- In Anthropic's, keep the filler too, with
+  `defaultHeaders: { 'x-api-key': null, authorization: null }`. With
+  `apiKey: null` instead, it looks for a sign-in saved on the computer.
 - An empty key (`Authorization: Bearer `) is refused as well, so a script
   should add the header only when its variable has a value.
 - When a public endpoint answers 401, try it once without the header.
