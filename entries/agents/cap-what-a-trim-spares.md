@@ -2,7 +2,7 @@
 title: An agent loop's trim that spares the newest exchanges whole can stop far above its target, so the next trim comes at once
 tags: [agent-design, context, llm, local-inference]
 added: 2026-12-25
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 ## Fact
@@ -31,6 +31,9 @@ prompt anew each time
   with the target.
 - Give what is spared a budget in tokens (half the target, say) rather than a
   number of exchanges.
+- Look for the same in a library: `SummarizingCompaction` of Pydantic AI Harness
+  1.1 spares 20 messages unless `keep_tokens` is set. In a 10,000-token window
+  it wrote a summary before every step, and long files overflowed the window.
 - Size a tool result to the room between two trims, not to the window. The
   same turn replayed: results half as long made 7 trims of 15, sparing one
   exchange instead of two made 11, both together 7. Sparing one, and trimming
