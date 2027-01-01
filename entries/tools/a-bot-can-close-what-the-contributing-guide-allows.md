@@ -2,12 +2,13 @@
 title: Before you open a pull request in someone else's project, read its workflows too, because a bot can close what the contributing guide allows
 tags: [github, open-source, pull-requests]
 added: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 sources:
   - https://github.com/pydantic/pydantic-ai/blob/main/.github/scripts/pr_guard.sh
   - https://pydantic.dev/docs/ai/project/contributing/
   - https://github.com/mrdoob/three.js/blob/dev/.github/workflows/bot.yml
   - https://github.com/MatteoGabriele/agentscan-action
+  - https://github.com/mrdoob/three.js/pulls?q=is%3Apr+label%3A%22Bot%3A+Likely%22
 ---
 
 ## Fact
@@ -23,6 +24,11 @@ Others judge the author instead of the change. three.js runs AgentScan on every
 new outside pull request: it reads the account's recent public activity, and the
 workflow closes the pull request when that looks automated, however good the fix.
 
+Getting past the bot is not being let in. three.js's guide welcomes "the
+thoughtful use of AI tools", yet maintainers also put the label on by hand, and
+the workflow then closes the pull request with a fixed text. Of 54 with that
+label in early January 2027, 16 had it from a person; none of those was reopened.
+
 ## Why it matters
 
 A fix that is written and tested is closed before anyone reads it, and stays
@@ -36,3 +42,6 @@ visible as a closed pull request under the author's name.
 - When an issue has to come first, file it with a small reproduction and a link
   to the branch with the finished fix. Open the pull request after a maintainer
   has responded, with `Closes #N` in its text.
+- When an AI wrote the fix, expect that to be judged and not only the code.
+  Where closed pull requests show such work does not get in, give the finding to
+  the person to report in their own words, or leave it.

@@ -2,6 +2,7 @@
 title: three.js's Quaternion.slerpQuaternions written into its second input returns the first input unchanged
 tags: [threejs, quaternion, aliasing, animation]
 added: 2027-01-01
+updated: 2027-01-02
 sources:
   - https://github.com/mrdoob/three.js/blob/r188/src/math/Quaternion.js
   - https://github.com/mrdoob/three.js/pull/36235
@@ -11,8 +12,8 @@ sources:
 
 `q.slerpQuaternions(from, q, t)` gives `from` for every `t` (r188 and earlier).
 The method is `this.copy(qa).slerp(qb, t)`, so when `this` is `qb` the target is
-overwritten before it is read. Written into the first input it works. A fix is
-proposed in pull request 36235.
+overwritten before it is read. Written into the first input it works. Pull
+request 36235 has a fix, but it was closed without a review.
 
 ## Why it matters
 
