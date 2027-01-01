@@ -4,13 +4,15 @@ tags: [threejs, quaternion, aliasing, animation]
 added: 2027-01-01
 sources:
   - https://github.com/mrdoob/three.js/blob/r188/src/math/Quaternion.js
+  - https://github.com/mrdoob/three.js/pull/36235
 ---
 
 ## Fact
 
 `q.slerpQuaternions(from, q, t)` gives `from` for every `t` (r188 and earlier).
 The method is `this.copy(qa).slerp(qb, t)`, so when `this` is `qb` the target is
-overwritten before it is read. Written into the first input it works.
+overwritten before it is read. Written into the first input it works. A fix is
+proposed in pull request 36235.
 
 ## Why it matters
 
