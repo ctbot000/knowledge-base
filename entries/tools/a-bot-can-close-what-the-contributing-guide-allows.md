@@ -27,7 +27,9 @@ workflow closes the pull request when that looks automated, however good the fix
 Getting past the bot is not being let in. three.js's guide welcomes "the
 thoughtful use of AI tools", yet maintainers also put the label on by hand, and
 the workflow then closes the pull request with a fixed text. Of 54 with that
-label in early January 2027, 16 had it from a person; none of those was reopened.
+label in early January 2027, 16 had it from a person. One of those was reopened,
+within hours: its author had replied that an AI found the bug and wrote the fix,
+that they had read it, and in one sentence what was wrong.
 
 ## Why it matters
 
@@ -42,6 +44,6 @@ visible as a closed pull request under the author's name.
 - When an issue has to come first, file it with a small reproduction and a link
   to the branch with the finished fix. Open the pull request after a maintainer
   has responded, with `Closes #N` in its text.
-- When an AI wrote the fix, expect that to be judged and not only the code.
-  Where closed pull requests show such work does not get in, give the finding to
-  the person to report in their own words, or leave it.
+- When an AI wrote the fix, expect that to be judged and not only the code. Say
+  so in the description, and have the person review the change before it is
+  opened. If it is closed all the same, one short and honest reply is worth it.

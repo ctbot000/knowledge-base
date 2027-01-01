@@ -12,8 +12,8 @@ sources:
 
 `q.slerpQuaternions(from, q, t)` gives `from` for every `t` (r188 and earlier).
 The method is `this.copy(qa).slerp(qb, t)`, so when `this` is `qb` the target is
-overwritten before it is read. Written into the first input it works. Pull
-request 36235 has a fix, but it was closed without a review.
+overwritten before it is read. Written into the first input it works. A fix is
+proposed in pull request 36235.
 
 ## Why it matters
 
