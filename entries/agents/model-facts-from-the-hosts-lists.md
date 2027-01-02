@@ -2,9 +2,11 @@
 title: OpenRouter's public model list says which models can run an agent, and models.dev says it for hosts that list bare names
 tags: [llm, agents, openrouter, model-choice]
 added: 2027-01-01
+updated: 2027-01-02
 sources:
   - https://openrouter.ai/api/v1/models
   - https://models.dev/api.json
+  - https://openrouter.ai/docs/api/api-reference/endpoints/list-all-endpoints-for-a-model
 ---
 
 ## Fact
@@ -35,4 +37,6 @@ as it comes offers models that cannot do the work, or at a wrong price.
   a key, and send the key to that host alone. Even that can be short: Z.ai
   names 13 models and answers for more.
 - Listed is not the same as up. Of 14 free models at one gateway, three
-  answered 503; one small tool call tells.
+  answered 503, one of them for most of a day. `GET …/models/<id>/endpoints`,
+  at OpenRouter and at Kilo, has a `status` for each server behind a model,
+  without a key: 0 is well, and below 0 is trouble. Ask it before a long job.
