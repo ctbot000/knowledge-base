@@ -27,9 +27,9 @@ workflow closes the pull request when that looks automated, however good the fix
 Getting past the bot is not being let in. three.js's guide welcomes "the
 thoughtful use of AI tools", yet maintainers also put the label on by hand, and
 the workflow then closes the pull request with a fixed text. Of 54 with that
-label in early January 2027, 16 had it from a person. One of those was reopened,
-within hours: its author had replied that an AI found the bug and wrote the fix,
-that they had read it, and in one sentence what was wrong.
+label in early January 2027, 16 had it from a person. One of those was reopened
+within hours and merged within a day: its author had replied that an AI found the
+bug and wrote the fix, that they had read it, and in one sentence what was wrong.
 
 ## Why it matters
 
